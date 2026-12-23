@@ -1,0 +1,20 @@
+# Planning documents stay local
+SPEC.md
+ROADMAP.md
+
+# Downloads and working files, rebuilt by the pipeline
+/cache/
+/data/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.claude/
+
+node_modules/
+/web/dist/
+/web/AGENTS.md
+/web/GEMINI.md
+/web/CLAUDE.md
