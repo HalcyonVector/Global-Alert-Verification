@@ -1,0 +1,282 @@
+{
+ "rows": {
+  "train": 5308,
+  "tune": 1154,
+  "test": 1589
+ },
+ "settings": {
+  "logistic_c": 0.01,
+  "trees": [
+   16,
+   0.03,
+   80
+  ]
+ },
+ "test": {
+  "past_rate": {
+   "brier": 0.1956,
+   "brier_ci": [
+    0.1857,
+    0.2063
+   ],
+   "auroc": 0.5593
+  },
+  "logistic": {
+   "brier": 0.1599,
+   "brier_ci": [
+    0.1485,
+    0.1715
+   ],
+   "auroc": 0.767
+  },
+  "trees": {
+   "brier": 0.1599,
+   "brier_ci": [
+    0.1491,
+    0.1711
+   ],
+   "auroc": 0.7738
+  }
+ },
+ "by_country": {
+  "NO": {
+   "n": 309,
+   "past_rate": {
+    "brier": 0.2484,
+    "brier_ci": [
+     0.2444,
+     0.2522
+    ],
+    "auroc": 0.5146
+   },
+   "logistic": {
+    "brier": 0.1927,
+    "brier_ci": [
+     0.1674,
+     0.2187
+    ],
+    "auroc": 0.79
+   },
+   "trees": {
+    "brier": 0.1889,
+    "brier_ci": [
+     0.1653,
+     0.2158
+    ],
+    "auroc": 0.7861
+   }
+  },
+  "US": {
+   "n": 1280,
+   "past_rate": {
+    "brier": 0.1829,
+    "brier_ci": [
+     0.1721,
+     0.1954
+    ],
+    "auroc": 0.5239
+   },
+   "logistic": {
+    "brier": 0.152,
+    "brier_ci": [
+     0.1399,
+     0.1644
+    ],
+    "auroc": 0.7612
+   },
+   "trees": {
+    "brier": 0.1529,
+    "brier_ci": [
+     0.1416,
+     0.164
+    ],
+    "auroc": 0.7681
+   }
+  }
+ },
+ "canada": {
+  "past_rate": {
+   "brier": 0.2095,
+   "brier_ci": [
+    0.1692,
+    0.2495
+   ],
+   "auroc": 0.5
+  },
+  "logistic": {
+   "brier": 0.1701,
+   "brier_ci": [
+    0.1342,
+    0.205
+   ],
+   "auroc": 0.8071
+  },
+  "trees": {
+   "brier": 0.1752,
+   "brier_ci": [
+    0.1337,
+    0.2169
+   ],
+   "auroc": 0.8018
+  },
+  "n": 88,
+  "base_rate": 0.7045
+ },
+ "calibration": {
+  "logistic": [
+   {
+    "said": 0.2727,
+    "seen": 0.3145,
+    "n": 159
+   },
+   {
+    "said": 0.4521,
+    "seen": 0.5157,
+    "n": 159
+   },
+   {
+    "said": 0.5598,
+    "seen": 0.7233,
+    "n": 159
+   },
+   {
+    "said": 0.6344,
+    "seen": 0.6478,
+    "n": 159
+   },
+   {
+    "said": 0.6943,
+    "seen": 0.7722,
+    "n": 158
+   },
+   {
+    "said": 0.7428,
+    "seen": 0.8428,
+    "n": 159
+   },
+   {
+    "said": 0.7889,
+    "seen": 0.8239,
+    "n": 159
+   },
+   {
+    "said": 0.8402,
+    "seen": 0.8805,
+    "n": 159
+   },
+   {
+    "said": 0.8942,
+    "seen": 0.8868,
+    "n": 159
+   },
+   {
+    "said": 0.9565,
+    "seen": 0.9937,
+    "n": 159
+   }
+  ],
+  "trees": [
+   {
+    "said": 0.2966,
+    "seen": 0.3522,
+    "n": 159
+   },
+   {
+    "said": 0.4628,
+    "seen": 0.4906,
+    "n": 159
+   },
+   {
+    "said": 0.5635,
+    "seen": 0.6038,
+    "n": 159
+   },
+   {
+    "said": 0.6312,
+    "seen": 0.7233,
+    "n": 159
+   },
+   {
+    "said": 0.686,
+    "seen": 0.7785,
+    "n": 158
+   },
+   {
+    "said": 0.7356,
+    "seen": 0.8113,
+    "n": 159
+   },
+   {
+    "said": 0.7816,
+    "seen": 0.8553,
+    "n": 159
+   },
+   {
+    "said": 0.8288,
+    "seen": 0.8994,
+    "n": 159
+   },
+   {
+    "said": 0.8851,
+    "seen": 0.9119,
+    "n": 159
+   },
+   {
+    "said": 0.9158,
+    "seen": 0.9748,
+    "n": 159
+   }
+  ]
+ },
+ "base_rate": 0.7401,
+ "importance": [
+  {
+   "name": "How earlier warnings here turned out",
+   "loss": 0.01882
+  },
+  {
+   "name": "How unusual the gust is for this airport",
+   "loss": 0.01111
+  },
+  {
+   "name": "Gust named in the warning",
+   "loss": 0.00619
+  },
+  {
+   "name": "Hours between issue and start",
+   "loss": 0.00473
+  },
+  {
+   "name": "Warning level",
+   "loss": 0.00189
+  },
+  {
+   "name": "Length of the warning",
+   "loss": 0.00151
+  },
+  {
+   "name": "Strongest wind in the last 3 days",
+   "loss": 0.00099
+  },
+  {
+   "name": "Country",
+   "loss": 0.00049
+  },
+  {
+   "name": "Height of the airport",
+   "loss": 0.00041
+  },
+  {
+   "name": "Time of year",
+   "loss": 0.0003
+  },
+  {
+   "name": "Strongest wind in the last 6 hours",
+   "loss": 0.00024
+  },
+  {
+   "name": "Number of earlier warnings here",
+   "loss": -1e-05
+  }
+ ]
+}
