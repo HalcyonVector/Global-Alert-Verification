@@ -94,7 +94,7 @@ export function Grove({data}: {data: Data}) {
           <li><i className="tint t-none" />Never warned</li>
         </VStack>
         <Text as="p" display="block" size="sm" color="secondary">
-          A few airports weigh heavily. Four of them supply {US.none_from_top_4} of the {US.none} US misses, because warnings there name low gusts and ordinary windy days count as storms. Trees are rounded to whole ones. Averaged over airports, {percent(US.none_share_typical_airport)} went unwarned in the US and {percent(NO.none_share_typical_airport)} in Norway. Some had a winter storm or thunderstorm warning, which is not counted here.
+          A few airports weigh heavily. Four of them supply {US.none_from_top_4} of the {US.none} US misses, because warnings there name low gusts and ordinary windy days count as storms. Averaged over airports, {percent(US.none_share_typical_airport)} went unwarned in the US and {percent(NO.none_share_typical_airport)} in Norway. Some had a winter storm or thunderstorm warning, which is not counted here. Trees are rounded to whole ones.
         </Text>
       </VStack>
       <VStack className="wide groves"><Hundred country="NO" data={data} /><Hundred country="US" data={data} /></VStack>
