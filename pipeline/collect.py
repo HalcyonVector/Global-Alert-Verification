@@ -3,6 +3,7 @@ MeteoAlarm's live feeds, and Canadian ones, which their server drops after 30 da
 
 import csv
 import gzip
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -24,19 +25,26 @@ def value(info, name):
     return next((p["value"] for p in info.get("parameter", []) if p["valueName"] == name), "")
 
 
-def wind_rows(country, feed):
-    """One row per wind block, in English where the service writes it."""
+def outline(area, shapes):
+    """Keep the shape of an area that has no code, and return its key. Shapes repeat a lot, so each is stored once."""
+    shape = {k: area[k] for k in ("areaDesc", "polygon", "circle") if area.get(k)}
+    key = "shape:" + hashlib.sha256(json.dumps(shape, sort_keys=True).encode()).hexdigest()[:16]
+    shapes[key] = shape
+    return key
+
+
+def wind_rows(country, feed, shapes):
+    """One row per wind block, in English where the service writes it. Fills `shapes`."""
     for item in feed.get("warnings", []):
         alert = item["alert"]
         blocks = [i for i in alert.get("info", []) if value(i, "awareness_type").startswith(WIND)]
         languages = [i.get("language", "") for i in blocks]
         keep = next((v for v in languages if v.startswith("en")), languages[0] if blocks else "")
         for info in (i for i in blocks if i.get("language", "") == keep):
-            areas = {
-                f"{code['valueName']}:{code['value']}"
-                for area in info.get("area", [])
-                for code in area.get("geocode", [])
-            }
+            areas = set()
+            for area in info.get("area") or []:
+                codes = {f"{code['valueName']}:{code['value']}" for code in area.get("geocode") or []}
+                areas |= codes or {outline(area, shapes)}
             yield {
                 "id": alert["identifier"],
                 "country": country,
@@ -72,17 +80,30 @@ def add_new(rows, folder):
     return new
 
 
+def add_shapes(shapes, path):
+    """Append the outlines not stored yet."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    old = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    stored = {json.loads(line)["key"] for line in old}
+    with path.open("a", encoding="utf-8", newline="\n") as out:
+        for key in sorted(shapes.keys() - stored):
+            out.write(json.dumps({"key": key} | shapes[key], ensure_ascii=False) + "\n")
+
+
 def europe(folder):
     client = Client(pause=0.5, retries=3, timeout=60)
+    shapes = {}
 
     def one(country):
         try:
-            return list(wind_rows(country, json.loads(client.get(FEED + country) or b"{}"))), None
+            feed = json.loads(client.get(FEED + country) or b"{}")
+            return list(wind_rows(country, feed, shapes)), None
         except (RuntimeError, ValueError, KeyError) as exc:
             return [], f"{country}: {exc!r}"
 
     results = run_all([lambda c=c: one(c) for c in COUNTRIES], workers=4)
     failed = [error for _, error in results if error]
+    add_shapes(shapes, folder / "shapes" / "shapes.jsonl")
     return add_new([row for rows, _ in results for row in rows], folder), failed
 
 

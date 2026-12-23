@@ -209,7 +209,7 @@ The analysis runs on a computer and its results are committed. A push to `main` 
 - **The rules came first.** The [scoring rules](docs/wind_method.md) were committed before any warning was compared with any wind. Three changes after the first run are listed there with their reasons.
 - **The extremes were read by hand.** That is how the garbled gusts and the Canadian stations that are not airports were found.
 - **The model never saw its test period while being tuned.** The test period was looked at twice, once before and once after two data faults were fixed.
-- **33 automated tests** cover the parsers, version chains, grading, chance windows, windstorms and the collector.
+- **34 automated tests** cover the parsers, version chains, grading, chance windows, windstorms and the collector.
 
 ```bash
 pip install pytest
