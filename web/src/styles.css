@@ -24,7 +24,7 @@ body { margin: 0; background: var(--ground); }
 .roll { position: absolute; top: 0; left: 0; height: calc(100svh - 60px); flex-direction: row; width: max-content; will-change: transform; }
 .scene { flex-direction: row; align-items: flex-start; gap: 4rem; height: 100%; box-sizing: border-box; padding: clamp(3.5rem, 12svh, 8rem) 4rem 16svh; margin-inline-end: 6vw; }
 .scene:first-child { padding-inline-start: max(4rem, env(safe-area-inset-left)); }
-.opening { width: 100cqi; margin-inline-end: 8rem; }
+.opening { width: 100cqi; margin-inline-end: 18rem; }
 /* The notice the loose sheets fly out from behind */
 .opening .words { width: 24rem; padding: 1.5rem; background: var(--sheet); border: 1.5px solid var(--key); box-shadow: inset 0 0 0 4px var(--sheet), inset 0 0 0 5px var(--key); }
 .words { width: 22rem; flex: none; gap: 1rem; }
@@ -131,7 +131,7 @@ body { margin: 0; background: var(--ground); }
 @media (max-width: 60rem) {
   .scene { gap: 2.5rem; padding-inline: 1.25rem; margin-inline-end: 1.25rem; }
   .scene:first-child { padding-inline-start: 1.25rem; }
-  .opening { margin-inline-end: 9rem; }
+  .opening { margin-inline-end: 11rem; }
   .opening .words { width: calc(100cqi - 2.5rem); max-width: 24rem; box-sizing: border-box; }
   .groves { width: auto !important; max-width: none !important; }
   .grove { width: 52rem; }
