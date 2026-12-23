@@ -2,10 +2,11 @@
 
 The archive index is GeoJSON, one request per month. It has no sent time and no
 link between a warning and its updates, so each CAP file is fetched as well.
+The trigger level in these files is a mean wind before 2023 and a gust after, so it is
+not used. See docs/wind_method.md.
 """
 
 import json
-import re
 from datetime import datetime
 
 from lxml import etree
@@ -15,7 +16,6 @@ from pipeline.web import CACHE, Client, run_all
 URL = "https://api.met.no/weatherapi/metalerts/2.0/"
 FOLDER = CACHE / "norway"
 FIRST, LAST = (2019, 1), (2026, 4)
-SPEED = re.compile(r"(\d+(?:[.,]\d+)?)\s*m/s")
 
 
 def months():
@@ -48,12 +48,6 @@ def _features(period):
     return json.loads(path.read_text(encoding="utf-8"))["features"]
 
 
-def trigger_speed(value):
-    """'27.5m/s' or '25 m/s' to metres per second. None when it is missing."""
-    found = SPEED.search(value or "")
-    return float(found.group(1).replace(",", ".")) if found else None
-
-
 def parse_cap(data):
     root = etree.fromstring(data, etree.XMLParser(resolve_entities=False, no_network=True))
 
@@ -63,6 +57,8 @@ def parse_cap(data):
     blocks = root.findall("{*}info")
     info = next((b for b in blocks if text(b, "language").startswith("no")), blocks[0])
     extra = {text(p, "valueName"): text(p, "value") for p in info.findall("{*}parameter")}
+    # "2; yellow; Moderate"
+    color = extra.get("awareness_level", ";").split(";")[1].strip()
     rings = []
     for node in info.iterfind("{*}area/{*}polygon"):
         points = [pair.split(",") for pair in (node.text or "").split()]
@@ -75,10 +71,7 @@ def parse_cap(data):
         "incident": text(root, "incidents"),
         "onset": datetime.fromisoformat(text(info, "onset") or text(info, "effective")),
         "expires": datetime.fromisoformat(text(info, "expires")),
-        "color": extra.get("awareness_level", "").split(";")[1].strip()
-        if ";" in extra.get("awareness_level", "")
-        else "",
-        "trigger": trigger_speed(extra.get("triggerLevel")),
+        "color": color,
         "text": text(info, "description"),
         "rings": rings,
     }

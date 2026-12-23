@@ -8,6 +8,7 @@ expected gust is only in the text, so the first bulletin of each warning is fetc
 import csv
 import io
 import re
+from datetime import datetime
 
 from pipeline.airports import load_stations
 from pipeline.web import CACHE, Client, run_all
@@ -15,6 +16,8 @@ from pipeline.web import CACHE, Client, run_all
 SITE = "https://mesonet.agron.iastate.edu/"
 FOLDER = CACHE / "usa"
 YEARS = range(2019, 2027)
+HEADER = re.compile(r"^WWUS\d\d K[A-Z]{3} (\d{6})", re.M)
+LOCAL_DATE = re.compile(r"\b(?:AM|PM) .{2,40}?\b([A-Z][a-z]{2}) (\d{1,2}) (\d{4})\s*$", re.M)
 ZONE_LINE = re.compile(r"^[A-Z]{2}[CZ]\d{3}[A-Z0-9>\-\r\n]*?-\d{6}-\s*$", re.M)
 
 
@@ -31,16 +34,18 @@ def fetch():
 
     run_all([lambda y=y: year_file(y) for y in YEARS], workers=2)
 
-    texts = Client(pause=0.15)
-    names = sorted({row["product_id"] for row in load()})
-    print(len(names), "US bulletins", flush=True)
-    run_all(
-        [
-            lambda n=n: texts.save(f"{SITE}api/1/nwstext/{n}", FOLDER / "text" / f"{n}.txt")
-            for n in names
-        ],
-        workers=4,
-    )
+    texts = Client(pause=1, timeout=300)
+    offices = sorted({row["product_id"].split("-")[3] for row in load()})
+    print(len(offices), "US offices", flush=True)
+
+    def office_file(name):
+        params = {
+            "pil": name, "sdate": f"{YEARS[0]}-01-01T00:00Z", "edate": "2026-05-01T00:00Z",
+            "limit": "9999", "fmt": "text",
+        }  # fmt: skip
+        return texts.save(SITE + "cgi-bin/afos/retrieve.py", FOLDER / "office" / f"{name}.txt", params)
+
+    run_all([lambda n=n: office_file(n) for n in offices], workers=3)
 
 
 def load():
@@ -76,9 +81,36 @@ def segment(text, zone):
     return ""
 
 
-def bulletin(name):
-    path = FOLDER / "text" / f"{name}.txt"
-    return path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+class Bulletins:
+    """Finds a bulletin by its archive name, such as 202011020259-KCTP-WWUS71-NPWCTP.
+
+    The saved office files hold every bulletin in one text. Each has a header with the day
+    and time in UTC, and the local date further down, which settles the month and year.
+    """
+
+    def __init__(self):
+        self.offices = {}
+
+    def _office(self, name):
+        if name not in self.offices:
+            index = {}
+            path = FOLDER / "office" / f"{name}.txt"
+            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+            for part in text.split("\x01"):
+                header, date = HEADER.search(part), LOCAL_DATE.search(part)
+                if header and date:
+                    day = datetime.strptime(" ".join(date.groups()), "%b %d %Y")
+                    index.setdefault(header.group(1), []).append((day, part))
+            self.offices[name] = index
+        return self.offices[name]
+
+    def get(self, product):
+        stamp, _, _, name = product.split("-")[:4]
+        sent = datetime.strptime(stamp, "%Y%m%d%H%M")
+        for day, text in self._office(name).get(stamp[6:], []):
+            if abs((day - sent).days) <= 2:
+                return text
+        return ""
 
 
 if __name__ == "__main__":
