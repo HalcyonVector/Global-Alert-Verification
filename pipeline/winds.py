@@ -73,8 +73,9 @@ class Airport:
         return float(self.body[a:b].max()), float(self.peak[a:b].max()), min(1.0, hours / wanted)
 
 
-def load():
-    table = pd.read_parquet(TABLE)
+def load(only=None):
+    """All airports, or just the ones named in `only`."""
+    table = pd.read_parquet(TABLE, filters=[("airport", "in", only)] if only else None)
     return {
         name: Airport(part["minute"], part["body"], part["peak"])
         for name, part in table.groupby("airport", observed=True)
