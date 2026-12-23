@@ -1,0 +1,431 @@
+{
+ "counts": {
+  "CA": {
+   "airport_warnings": 115,
+   "warnings": 64,
+   "first_issued": "2026-11-24T04:23:48+00:00",
+   "last_issued": "2026-12-22T21:38:50+00:00",
+   "withdrawn": 1,
+   "no_gust": 4,
+   "too_few_reports": 22,
+   "scored": 88
+  },
+  "NO": {
+   "airport_warnings": 2624,
+   "warnings": 508,
+   "first_issued": "2019-01-05T23:49:50+00:00",
+   "last_issued": "2026-04-24T18:14:20+00:00",
+   "withdrawn": 396,
+   "no_gust": 12,
+   "too_few_reports": 322,
+   "scored": 1900
+  },
+  "US": {
+   "airport_warnings": 6966,
+   "warnings": 4447,
+   "first_issued": "2018-12-31T07:37:00+00:00",
+   "last_issued": "2026-04-27T17:50:00+00:00",
+   "withdrawn": 131,
+   "no_gust": 459,
+   "too_few_reports": 230,
+   "scored": 6151
+  }
+ },
+ "groups": {
+  "CA": {
+   "all": {
+    "scored": 88,
+    "warnings": 54,
+    "airports": 51,
+    "days": 18,
+    "judged": true,
+    "reached": 0.2841,
+    "reached_ci": [
+     0.1744,
+     0.4021
+    ],
+    "close": 0.7045,
+    "close_ci": [
+     0.5851,
+     0.825
+    ],
+    "reached_with_peaks": 0.2841,
+    "reached_with_peaks_ci": [
+     0.1744,
+     0.4021
+    ],
+    "close_with_peaks": 0.7045,
+    "close_with_peaks_ci": [
+     0.5851,
+     0.825
+    ],
+    "chance_reached": 0.0229,
+    "gap_reached": 0.2611,
+    "gap_reached_ci": [
+     0.1515,
+     0.3746
+    ],
+    "chance_close": 0.0865,
+    "gap_close": 0.618,
+    "gap_close_ci": [
+     0.5178,
+     0.7171
+    ],
+    "median_ratio": 0.8848,
+    "median_ratio_with_peaks": 0.8848
+   },
+   "lower": {
+    "scored": 88,
+    "warnings": 54,
+    "airports": 51,
+    "days": 18,
+    "judged": true,
+    "reached": 0.2841,
+    "reached_ci": [
+     0.1744,
+     0.4021
+    ],
+    "close": 0.7045,
+    "close_ci": [
+     0.5851,
+     0.825
+    ],
+    "reached_with_peaks": 0.2841,
+    "reached_with_peaks_ci": [
+     0.1744,
+     0.4021
+    ],
+    "close_with_peaks": 0.7045,
+    "close_with_peaks_ci": [
+     0.5851,
+     0.825
+    ],
+    "chance_reached": 0.0229,
+    "gap_reached": 0.2611,
+    "gap_reached_ci": [
+     0.1515,
+     0.3746
+    ],
+    "chance_close": 0.0865,
+    "gap_close": 0.618,
+    "gap_close_ci": [
+     0.5178,
+     0.7171
+    ],
+    "median_ratio": 0.8848,
+    "median_ratio_with_peaks": 0.8848
+   },
+   "higher": {
+    "scored": 0,
+    "warnings": 0,
+    "airports": 0,
+    "days": 0,
+    "judged": false
+   }
+  },
+  "NO": {
+   "all": {
+    "scored": 1900,
+    "warnings": 471,
+    "airports": 48,
+    "days": 312,
+    "judged": true,
+    "reached": 0.1674,
+    "reached_ci": [
+     0.1442,
+     0.1904
+    ],
+    "close": 0.5289,
+    "close_ci": [
+     0.4927,
+     0.5634
+    ],
+    "reached_with_peaks": 0.1674,
+    "reached_with_peaks_ci": [
+     0.1442,
+     0.1904
+    ],
+    "close_with_peaks": 0.5289,
+    "close_with_peaks_ci": [
+     0.4927,
+     0.5634
+    ],
+    "chance_reached": 0.0074,
+    "gap_reached": 0.1599,
+    "gap_reached_ci": [
+     0.1373,
+     0.1824
+    ],
+    "chance_close": 0.0394,
+    "gap_close": 0.4896,
+    "gap_close_ci": [
+     0.4546,
+     0.5237
+    ],
+    "median_ratio": 0.8106,
+    "median_ratio_with_peaks": 0.8106
+   },
+   "lower": {
+    "scored": 1723,
+    "warnings": 425,
+    "airports": 48,
+    "days": 301,
+    "judged": true,
+    "reached": 0.1642,
+    "reached_ci": [
+     0.1412,
+     0.1886
+    ],
+    "close": 0.5165,
+    "close_ci": [
+     0.4803,
+     0.5538
+    ],
+    "reached_with_peaks": 0.1642,
+    "reached_with_peaks_ci": [
+     0.1412,
+     0.1886
+    ],
+    "close_with_peaks": 0.5165,
+    "close_with_peaks_ci": [
+     0.4803,
+     0.5538
+    ],
+    "chance_reached": 0.008,
+    "gap_reached": 0.1563,
+    "gap_reached_ci": [
+     0.1336,
+     0.1804
+    ],
+    "chance_close": 0.0418,
+    "gap_close": 0.4747,
+    "gap_close_ci": [
+     0.4398,
+     0.5096
+    ],
+    "median_ratio": 0.806,
+    "median_ratio_with_peaks": 0.806
+   },
+   "higher": {
+    "scored": 177,
+    "warnings": 48,
+    "airports": 47,
+    "days": 39,
+    "judged": true,
+    "reached": 0.1977,
+    "reached_ci": [
+     0.128,
+     0.2692
+    ],
+    "close": 0.6497,
+    "close_ci": [
+     0.5493,
+     0.7419
+    ],
+    "reached_with_peaks": 0.1977,
+    "reached_with_peaks_ci": [
+     0.128,
+     0.2692
+    ],
+    "close_with_peaks": 0.6497,
+    "close_with_peaks_ci": [
+     0.5493,
+     0.7419
+    ],
+    "chance_reached": 0.0022,
+    "gap_reached": 0.1955,
+    "gap_reached_ci": [
+     0.1261,
+     0.2664
+    ],
+    "chance_close": 0.0155,
+    "gap_close": 0.6342,
+    "gap_close_ci": [
+     0.5368,
+     0.7247
+    ],
+    "median_ratio": 0.8574,
+    "median_ratio_with_peaks": 0.8574
+   }
+  },
+  "US": {
+   "all": {
+    "scored": 6151,
+    "warnings": 4041,
+    "airports": 120,
+    "days": 1175,
+    "judged": true,
+    "reached": 0.2718,
+    "reached_ci": [
+     0.2578,
+     0.2859
+    ],
+    "close": 0.729,
+    "close_ci": [
+     0.7147,
+     0.7434
+    ],
+    "reached_with_peaks": 0.3783,
+    "reached_with_peaks_ci": [
+     0.3631,
+     0.3933
+    ],
+    "close_with_peaks": 0.8038,
+    "close_with_peaks_ci": [
+     0.7907,
+     0.8165
+    ],
+    "chance_reached": 0.0202,
+    "gap_reached": 0.2516,
+    "gap_reached_ci": [
+     0.2382,
+     0.2652
+    ],
+    "chance_close": 0.0809,
+    "gap_close": 0.6481,
+    "gap_close_ci": [
+     0.6339,
+     0.6617
+    ],
+    "median_ratio": 0.8976,
+    "median_ratio_with_peaks": 0.9462
+   },
+   "lower": {
+    "scored": 5467,
+    "warnings": 3530,
+    "airports": 119,
+    "days": 1133,
+    "judged": true,
+    "reached": 0.2844,
+    "reached_ci": [
+     0.2701,
+     0.2994
+    ],
+    "close": 0.7393,
+    "close_ci": [
+     0.7247,
+     0.7542
+    ],
+    "reached_with_peaks": 0.3942,
+    "reached_with_peaks_ci": [
+     0.3786,
+     0.4105
+    ],
+    "close_with_peaks": 0.8114,
+    "close_with_peaks_ci": [
+     0.7985,
+     0.8238
+    ],
+    "chance_reached": 0.0223,
+    "gap_reached": 0.2621,
+    "gap_reached_ci": [
+     0.2479,
+     0.2766
+    ],
+    "chance_close": 0.0881,
+    "gap_close": 0.6513,
+    "gap_close_ci": [
+     0.6375,
+     0.6657
+    ],
+    "median_ratio": 0.8976,
+    "median_ratio_with_peaks": 0.9521
+   },
+   "higher": {
+    "scored": 684,
+    "warnings": 511,
+    "airports": 93,
+    "days": 288,
+    "judged": true,
+    "reached": 0.1711,
+    "reached_ci": [
+     0.1412,
+     0.2022
+    ],
+    "close": 0.6462,
+    "close_ci": [
+     0.6037,
+     0.6872
+    ],
+    "reached_with_peaks": 0.2515,
+    "reached_with_peaks_ci": [
+     0.2176,
+     0.2861
+    ],
+    "close_with_peaks": 0.7427,
+    "close_with_peaks_ci": [
+     0.7055,
+     0.7775
+    ],
+    "chance_reached": 0.0033,
+    "gap_reached": 0.1678,
+    "gap_reached_ci": [
+     0.138,
+     0.199
+    ],
+    "chance_close": 0.0236,
+    "gap_close": 0.6226,
+    "gap_close_ci": [
+     0.5804,
+     0.6626
+    ],
+    "median_ratio": 0.8499,
+    "median_ratio_with_peaks": 0.9036
+   }
+  }
+ },
+ "windstorms": {
+  "NO": {
+   "count": 221,
+   "airports": 33,
+   "before": 152,
+   "after": 6,
+   "none": 63,
+   "before_share": 0.6878,
+   "before_ci": [
+    0.5962,
+    0.7647
+   ],
+   "none_share": 0.2851,
+   "none_ci": [
+    0.2105,
+    0.3696
+   ],
+   "none_share_typical_airport": 0.2145,
+   "none_from_top_4": 38,
+   "top_4": [
+    "ENRS",
+    "ENTO",
+    "ENCN",
+    "ENBS"
+   ],
+   "median_lead_hours": 30.4
+  },
+  "US": {
+   "count": 1130,
+   "airports": 96,
+   "before": 680,
+   "after": 42,
+   "none": 408,
+   "before_share": 0.6018,
+   "before_ci": [
+    0.5626,
+    0.6411
+   ],
+   "none_share": 0.3611,
+   "none_ci": [
+    0.3247,
+    0.3976
+   ],
+   "none_share_typical_airport": 0.289,
+   "none_from_top_4": 162,
+   "top_4": [
+    "PSX",
+    "ARA",
+    "MTH",
+    "MCW"
+   ],
+   "median_lead_hours": 21.0
+  }
+ }
+}

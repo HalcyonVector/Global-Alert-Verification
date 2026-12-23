@@ -79,3 +79,11 @@ The model estimates, at the time of issue, whether an airport warning will be gr
 - Trained on 2019 to 2023, tuned on 2024, tested once on January 2025 to April 2026.
 - Three contenders: always guessing the past rate for the country and level, logistic regression, and gradient boosted trees.
 - Judged by Brier score, AUROC and calibration. Canada is not used in training and serves as a test on a country the model has never seen.
+
+## Changes after the first run
+
+24 December 2026. The first run was checked by reading its most extreme rows. That led to three changes. None was chosen for its effect on the rates.
+
+- **Lone spikes are dropped.** Chico, California showed 59 m/s on a day with no storm, from one garbled report. A reading above 25 m/s that is more than twice anything else at that airport within three hours is now removed.
+- **Canada now follows the rule as written.** The rule says airports, but the station list also held automatic stations, many on exposed islands such as Solander Island. Only airports (codes beginning CY or CZ) are kept.
+- **The simpler model leads.** Logistic regression and boosted trees tied on the test period, so the page shows logistic regression. The test period has therefore been looked at twice, once before and once after the two data fixes above.

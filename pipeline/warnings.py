@@ -1,7 +1,7 @@
 """Turn three national formats into one table of airport warnings.
 
 An airport warning is one warning at one airport inside its area:
-country, airport, id, level (lower or higher), issued, start, end, gust (m/s), text.
+country, airport, id, level (lower or higher), issued, start, end, planned_end (as first announced), gust (m/s), text.
 """
 
 from datetime import datetime, timezone
@@ -84,6 +84,7 @@ def from_polygons(country, messages, airports):
                     "issued": issued,
                     "start": start,
                     "end": end,
+                    "planned_end": first["expires"],
                     "gust": named_gust(first["text"]),
                     "text": first["text"],
                 }
@@ -124,6 +125,9 @@ def usa_rows(airports):
                     "issued": issued,
                     "start": max(when(row["utc_issue"]), issued),
                     "end": when(row["utc_expire"]),
+                    "planned_end": datetime.strptime(row["utc_init_expire"], "%Y%m%d%H%M").replace(
+                        tzinfo=timezone.utc
+                    ),
                     "gust": named_gust(part),
                     "text": part,
                 }
@@ -139,7 +143,7 @@ def build():
 
     rows = norway_rows(of("NO")) + from_polygons("CA", canada.load(), of("CA")) + usa_rows(of("US"))
     table = pd.DataFrame(rows).sort_values(["country", "issued", "airport"], ignore_index=True)
-    for column in ("issued", "start", "end"):
+    for column in ("issued", "start", "end", "planned_end"):
         table[column] = pd.to_datetime(table[column], utc=True)
     table["withdrawn"] = table["end"] <= table["start"]
     table.to_parquet(TABLE)

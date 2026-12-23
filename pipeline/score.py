@@ -179,6 +179,12 @@ def main():
             "before_ci": interval(part["state"] == "before", part["day"]),
             "none_share": round((part["state"] == "none").mean(), 4),
             "none_ci": interval(part["state"] == "none", part["day"]),
+            # A few airports with low local warning levels can supply many of the misses.
+            "none_share_typical_airport": round(
+                part.groupby("airport")["state"].apply(lambda s: (s == "none").mean()).mean(), 4
+            ),
+            "none_from_top_4": int(part.loc[part["state"] == "none", "airport"].value_counts()[:4].sum()),
+            "top_4": part.loc[part["state"] == "none", "airport"].value_counts().index[:4].tolist(),
             "median_lead_hours": round(part["lead"].median(), 1),
         }
     RESULT.parent.mkdir(exist_ok=True)

@@ -2,7 +2,8 @@
 
 US stations are a fixed random sample. A station is used only if it is a full ASOS
 (those report the peak wind of each hour), has a forecast zone and has run since 2018.
-Norway and Canada use every airport that reports.
+Norway and Canada use every airport that reports. In Canada those have codes that begin
+with CY or CZ. The rest are automatic stations, many of them on exposed islands.
 """
 
 import json
@@ -63,7 +64,9 @@ def fetch_stations():
 
 def _choose(country, rows):
     rows = [r for r in rows if r["properties"]["online"]]
-    if country != "US":
+    if country == "CA":
+        return [r for r in rows if r["properties"]["sid"][:2] in ("CY", "CZ")]
+    if country == "NO":
         return rows
     fit = [
         r

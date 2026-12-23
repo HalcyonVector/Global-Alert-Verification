@@ -8,7 +8,20 @@ from pipeline.web import CACHE
 
 TABLE = CACHE / "winds.parquet"
 KNOT = 0.514444
-IMPOSSIBLE = 60.0  # m/s. Anything above this at an airport is treated as a sensor fault.
+IMPOSSIBLE = 60.0  # m/s. Anything above this at an airport is treated as a fault.
+# A strong reading that stands alone is a garbled report, not a storm.
+SPIKE, SPIKE_TIMES, SPIKE_MINUTES = 25.0, 2.0, 180
+
+
+def spikes(minute, wind):
+    """True for readings above 25 m/s that are over twice anything else within 3 hours."""
+    minute, wind = np.asarray(minute), np.asarray(wind)
+    out = np.zeros(len(wind), dtype=bool)
+    for i in np.flatnonzero(wind > SPIKE):
+        a, b = np.searchsorted(minute, [minute[i] - SPIKE_MINUTES, minute[i] + SPIKE_MINUTES + 1])
+        others = wind[a:b][minute[a:b] != minute[i]]
+        out[i] = not len(others) or wind[i] > SPIKE_TIMES * np.nanmax(others)
+    return out
 
 
 def build():
@@ -29,6 +42,12 @@ def build():
         parts.append(table.dropna(subset=["body"]))
     table = pd.concat(parts).astype({"body": "float32", "peak": "float32", "minute": "int32"})
     table = table.sort_values(["airport", "minute"], ignore_index=True)
+    bad = np.zeros(len(table), dtype=bool)
+    for rows in table.groupby("airport").indices.values():
+        for column in ("body", "peak"):
+            bad[rows] |= spikes(table["minute"].to_numpy()[rows], table[column].to_numpy()[rows])
+    print(int(bad.sum()), "lone spikes dropped")
+    table = table[~bad].reset_index(drop=True)
     table.to_parquet(TABLE)
     return table
 

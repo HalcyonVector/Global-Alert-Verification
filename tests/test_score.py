@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from pipeline.score import DAY, interval, score, windstorms
-from pipeline.winds import Airport
+from pipeline.winds import Airport, spikes
 
 BASE = 30_000 * DAY  # a midnight, in minutes since 1970
 
@@ -76,3 +76,11 @@ def test_interval_brackets_the_mean():
     values = rng.random(500) < 0.3
     low, high = interval(values, np.arange(500) // 5)
     assert low < values.mean() < high
+
+
+def test_a_lone_spike_is_dropped_but_a_storm_is_kept():
+    minute = np.arange(10) * 60
+    calm_with_spike = np.array([5, 6, 5, 59, 6, 5, 6, 5, 6, 5.0])
+    storm = np.array([12, 15, 20, 30, 28, 22, 15, 12, 10, 8.0])
+    assert spikes(minute, calm_with_spike).tolist() == [False] * 3 + [True] + [False] * 6
+    assert not spikes(minute, storm).any()
