@@ -1,13 +1,15 @@
-import type {Replay} from '../data';
+import type { Replay } from '../data';
 
 /** The wind that moves the whole picture: one recorded storm, as a share of the gust its warning named. */
-export const air = {share: 0.6, time: 0, blowing: true, minute: 0, speed: 0};
+export const air = { share: 0.6, time: 0, blowing: true, minute: 0, speed: 0 };
 
 const HOURS_PER_SECOND = 1.6;
 let storm: Replay | null = null;
 
 export const peakOf = (r: Replay) =>
-  r.wind.filter(([t]) => t >= r.start - 60 && t <= r.end + 60).reduce((a, b) => (b[1] > a[1] ? b : a));
+  r.wind
+    .filter(([t]) => t >= r.start - 60 && t <= r.end + 60)
+    .reduce((a, b) => (b[1] > a[1] ? b : a));
 
 function windAt(wind: Replay['wind'], minute: number) {
   let low = 0;

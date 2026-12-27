@@ -1,0 +1,12 @@
+# Built output, generated themes, saved data and prose are left exactly as written.
+dist/
+public/
+src/themes/ejiri/ejiri.css
+src/themes/ejiri/ejiri.css.d.ts
+src/themes/ejiri/ejiri.d.ts
+src/themes/ejiri/ejiri.js
+src/themes/ejiri/ejiri.variants.d.ts
+*.d.ts
+*.json
+*.md
+*.html

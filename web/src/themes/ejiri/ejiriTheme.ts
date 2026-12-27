@@ -1,5 +1,5 @@
-import {defineTheme} from '@astryxdesign/core/theme';
-import {neutralTheme} from '@astryxdesign/theme-neutral';
+import { defineTheme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral';
 
 /**
  * The colours of a nineteenth century woodblock print: undyed paper, Prussian blue,
@@ -9,9 +9,9 @@ export const ejiriTheme = defineTheme({
   name: 'ejiri',
   extends: neutralTheme,
   typography: {
-    scale: {base: 18, ratio: 1.2},
-    body: {family: 'Alegreya Variable', fallbacks: 'Georgia, serif'},
-    heading: {family: 'Alegreya Variable', fallbacks: 'Georgia, serif'},
+    scale: { base: 18, ratio: 1.2 },
+    body: { family: 'Alegreya Variable', fallbacks: 'Georgia, serif' },
+    heading: { family: 'Alegreya Variable', fallbacks: 'Georgia, serif' },
   },
   tokens: {
     '--color-background-body': '#efe5cd',

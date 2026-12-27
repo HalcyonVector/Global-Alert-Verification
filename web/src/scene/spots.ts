@@ -1,10 +1,21 @@
-import {useEffect, useRef} from 'react';
-import type {Pen} from './print';
+import { useEffect, useRef } from 'react';
+import type { Pen } from './print';
 
-export interface Box {w: number; h: number}
+export interface Box {
+  w: number;
+  h: number;
+}
 /** Draws one chart inside its box. `age` is seconds since a reader first saw it. */
 export type Painter = (pen: Pen, box: Box, age: number, share: number, time: number) => void;
-export interface Spot {node: HTMLElement; paint: Painter; left: number; top: number; w: number; h: number; seen: number | null}
+export interface Spot {
+  node: HTMLElement;
+  paint: Painter;
+  left: number;
+  top: number;
+  w: number;
+  h: number;
+  seen: number | null;
+}
 
 export const spots = new Set<Spot>();
 
@@ -14,7 +25,7 @@ export function useSpot(paint: Painter) {
   const spot = useRef<Spot | null>(null);
   if (spot.current) spot.current.paint = paint;
   useEffect(() => {
-    const mine: Spot = {node: ref.current!, paint, left: 0, top: 0, w: 0, h: 0, seen: null};
+    const mine: Spot = { node: ref.current!, paint, left: 0, top: 0, w: 0, h: 0, seen: null };
     spot.current = mine;
     spots.add(mine);
     window.dispatchEvent(new Event('measure'));
