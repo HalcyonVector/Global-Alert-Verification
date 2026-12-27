@@ -125,9 +125,7 @@ def usa_rows(airports):
                     "issued": issued,
                     "start": max(when(row["utc_issue"]), issued),
                     "end": when(row["utc_expire"]),
-                    "planned_end": datetime.strptime(row["utc_init_expire"], "%Y%m%d%H%M").replace(
-                        tzinfo=timezone.utc
-                    ),
+                    "planned_end": datetime.strptime(row["utc_init_expire"], "%Y%m%d%H%M").replace(tzinfo=timezone.utc),
                     "gust": named_gust(part),
                     "text": part,
                 }

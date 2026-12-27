@@ -31,9 +31,7 @@ def fetch(days=30):
         level = [url for group in found for url in group]
     files = [u for u in level if u.rsplit("/", 1)[1].startswith("T_WW") and u.endswith(".cap")]
     print(len(level), "Canadian files,", len(files), "warning bulletins", flush=True)
-    run_all(
-        [lambda u=u: client.save(u, FOLDER / "cap" / u.rsplit("/", 1)[1]) for u in files], workers=8
-    )
+    run_all([lambda u=u: client.save(u, FOLDER / "cap" / u.rsplit("/", 1)[1]) for u in files], workers=8)
 
 
 def parse_cap(data):
@@ -49,10 +47,7 @@ def parse_cap(data):
     for info in root.findall("{*}info"):
         if not text(info, "language").startswith("en"):
             continue
-        extra = {
-            text(p, "valueName").rsplit(":", 1)[-1]: text(p, "value")
-            for p in info.findall("{*}parameter")
-        }
+        extra = {text(p, "valueName").rsplit(":", 1)[-1]: text(p, "value") for p in info.findall("{*}parameter")}
         if text(info, "event") != "wind" or extra.get("Alert_Type") != "warning":
             continue
         rings = []

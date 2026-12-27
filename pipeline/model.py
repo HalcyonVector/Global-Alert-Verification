@@ -166,9 +166,7 @@ def main():
         result["canada"][name] = judge(p[canada], y[canada], day[canada])
         for country in ("NO", "US"):
             here = test & (rows["country"] == country).to_numpy()
-            result["by_country"].setdefault(country, {"n": int(here.sum())})[name] = judge(
-                p[here], y[here], day[here]
-            )
+            result["by_country"].setdefault(country, {"n": int(here.sum())})[name] = judge(p[here], y[here], day[here])
         if name != "past_rate":
             result["calibration"][name] = calibration(p[test], y[test])
     result["canada"]["n"], result["canada"]["base_rate"] = int(canada.sum()), round(y[canada].mean(), 4)
@@ -185,12 +183,10 @@ def main():
             mixed[columns] = mixed[columns].to_numpy()[rng.permutation(len(mixed))]
             losses.append(brier_score_loss(y[test], line.predict_proba(mixed)[:, 1]) - base)
         weight[name] = round(float(np.mean(losses)), 5)
-    result["importance"] = [
-        {"name": NAMES[k], "loss": v} for k, v in sorted(weight.items(), key=lambda kv: -kv[1])
-    ]
-    rows.assign(close=y, test=test, **{f"p_{k}": v for k, v in chances.items()}).drop(
-        columns="text"
-    ).to_parquet(PREDICTIONS)
+    result["importance"] = [{"name": NAMES[k], "loss": v} for k, v in sorted(weight.items(), key=lambda kv: -kv[1])]
+    rows.assign(close=y, test=test, **{f"p_{k}": v for k, v in chances.items()}).drop(columns="text").to_parquet(
+        PREDICTIONS
+    )
     RESULT.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     return result
 

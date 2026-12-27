@@ -17,9 +17,7 @@ class Client:
     def __init__(self, pause=0.2, retries=4, timeout=90.0, transport=None):
         self.pause = pause
         self.retries = retries
-        self.http = httpx.Client(
-            timeout=timeout, headers=HEADERS, follow_redirects=True, transport=transport
-        )
+        self.http = httpx.Client(timeout=timeout, headers=HEADERS, follow_redirects=True, transport=transport)
         self._lock = threading.Lock()
         self._next = 0.0
 

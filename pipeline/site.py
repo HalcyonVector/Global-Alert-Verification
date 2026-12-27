@@ -37,7 +37,15 @@ def tidy(name):
     full = {"Intl": "International", "Muni": "Municipal", "Rgnl": "Regional", "Co": "County",
             "Ap": "Airport", "Afb": "AFB", "Arpt": "Airport", "Reg": "Regional"}  # fmt: skip
     words = [full.get(w, w) for w in words]
-    while len(words) > 1 and words[-1] in {"Airport", "Municipal", "International", "Regional", "County", "Downtown", "Fld"}:
+    while len(words) > 1 and words[-1] in {
+        "Airport",
+        "Municipal",
+        "International",
+        "Regional",
+        "County",
+        "Downtown",
+        "Fld",
+    }:
         words.pop()
     return " ".join(words)
 
@@ -65,9 +73,7 @@ def replay(case, scored, airports, stations):
         "unit": unit,
         "scale": round(scale, 5),
         "ratio": round(row["ratio"], 3),
-        "wind": [
-            [int(m), round(float(v), 1)] for m, v in zip(airport.minute[a:b], airport.body[a:b])
-        ],
+        "wind": [[int(m), round(float(v), 1)] for m, v in zip(airport.minute[a:b], airport.body[a:b])],
     }
 
 
@@ -120,10 +126,7 @@ def main():
         "model": json.loads(Path("results/model.json").read_text(encoding="utf-8")),
         "total": len(scored),
         "warnings": int(table["id"].nunique()),
-        "spread": {
-            c: sorted((g["ratio"] * 100).round().astype(int).tolist())
-            for c, g in scored.groupby("country")
-        },
+        "spread": {c: sorted((g["ratio"] * 100).round().astype(int).tolist()) for c, g in scored.groupby("country")},
         "months": [
             {"country": c, "month": int(m), **{s: int((g["state"] == s).sum()) for s in ("before", "after", "none")}}
             for (c, m), g in storms.groupby(["country", "month"])

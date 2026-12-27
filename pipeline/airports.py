@@ -34,10 +34,7 @@ def fetch_stations():
     client = Client(pause=0.5)
     names = [n for c in ("NO", "CA", "US") for n in networks(c)]
     run_all(
-        [
-            lambda n=n: client.save(f"{SITE}geojson/network/{n}.geojson", FOLDER / "nets" / f"{n}.json")
-            for n in names
-        ],
+        [lambda n=n: client.save(f"{SITE}geojson/network/{n}.geojson", FOLDER / "nets" / f"{n}.json") for n in names],
         workers=4,
     )
     stations = {}
@@ -102,9 +99,7 @@ def fetch_reports(country):
                 "missing": "empty", "report_type": ["3", "4"],
                 "year1": y1, "month1": m1, "day1": d1, "year2": y2, "month2": m2, "day2": d2,
             }  # fmt: skip
-            client.save(
-                SITE + "cgi-bin/request/asos.py", FOLDER / "wind" / f"{country}_{y1}_{n}.csv", params
-            )
+            client.save(SITE + "cgi-bin/request/asos.py", FOLDER / "wind" / f"{country}_{y1}_{n}.csv", params)
             print(country, y1, n, flush=True)
 
 

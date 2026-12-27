@@ -33,9 +33,7 @@ def minutes(column):
 def score(table, airports):
     """Add the peak, its ratio to the named gust and the chance rate to each row."""
     rows = []
-    for row, start, end in zip(
-        table.itertuples(), minutes(table["start"]) - SLACK, minutes(table["end"]) + SLACK
-    ):
+    for row, start, end in zip(table.itertuples(), minutes(table["start"]) - SLACK, minutes(table["end"]) + SLACK):
         airport = airports.get(row.airport)
         if airport is None:
             rows.append((np.nan,) * 6)
@@ -161,9 +159,7 @@ def main():
             "last_issued": part["issued"].max().isoformat(),
             "withdrawn": int(part["withdrawn"].sum()),
             "no_gust": int(part["gust"].isna().sum()),
-            "too_few_reports": int(
-                len(ready[ready["country"] == country]) - len(scored[scored["country"] == country])
-            ),
+            "too_few_reports": int(len(ready[ready["country"] == country]) - len(scored[scored["country"] == country])),
             "scored": int((scored["country"] == country).sum()),
         }
         here = scored[scored["country"] == country]
