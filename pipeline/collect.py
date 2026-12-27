@@ -6,7 +6,7 @@ import gzip
 import hashlib
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from pipeline import canada
@@ -122,7 +122,7 @@ def canadian(folder, days=3):
 
 
 def main(data):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     log = data / "runs.csv"
     past = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
     done_today = any(r.startswith(f"{now:%Y-%m-%d}") and r.split(",")[2] for r in past)

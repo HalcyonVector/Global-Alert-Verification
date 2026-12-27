@@ -69,7 +69,7 @@ def features(rows, airports, stations):
     recent, recent3, stretch, record, seen = [], [], [], [], []
     peaks = {name: daily_peaks(airports[name]) for name in rows["airport"].unique()}
     where = rows.groupby("airport").indices
-    for i, (name, now, gust) in enumerate(zip(rows["airport"], issued, rows["gust"])):
+    for _i, (name, now, gust) in enumerate(zip(rows["airport"], issued, rows["gust"])):
         airport = airports[name]
         recent.append(airport.window(now - 360, now)[0])
         recent3.append(airport.window(now - 3 * DAY, now)[0])

@@ -1,7 +1,7 @@
 """Environment Canada warnings. The public server keeps the last 30 days."""
 
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from lxml import etree
 
@@ -19,7 +19,7 @@ def links(page):
 def fetch(days=30):
     """Save every warning bulletin (header WW). Statements on other topics are skipped."""
     client = Client(pause=0.1)
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(UTC).date()
     dates = [(today - timedelta(days=n)).strftime("%Y%m%d") for n in range(1, days + 1)]
 
     def listing(url):
@@ -74,7 +74,7 @@ def parse_cap(data):
 
 def _time(value):
     """Times end in -00:00 or Z, and both mean UTC."""
-    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(UTC)
 
 
 def load():

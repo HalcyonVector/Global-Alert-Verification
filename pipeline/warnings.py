@@ -4,7 +4,7 @@ An airport warning is one warning at one airport inside its area:
 country, airport, id, level (lower or higher), issued, start, end, planned_end (as first announced), gust (m/s), text.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pandas as pd
 from shapely import STRtree
@@ -109,7 +109,7 @@ def usa_rows(airports):
         by_zone.setdefault(info["zone"], []).append(name)
 
     def when(value):
-        return datetime.strptime(value, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+        return datetime.strptime(value, "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
 
     bulletins, rows = usa.Bulletins(), []
     for row in usa.load():
@@ -125,7 +125,7 @@ def usa_rows(airports):
                     "issued": issued,
                     "start": max(when(row["utc_issue"]), issued),
                     "end": when(row["utc_expire"]),
-                    "planned_end": datetime.strptime(row["utc_init_expire"], "%Y%m%d%H%M").replace(tzinfo=timezone.utc),
+                    "planned_end": datetime.strptime(row["utc_init_expire"], "%Y%m%d%H%M").replace(tzinfo=UTC),
                     "gust": named_gust(part),
                     "text": part,
                 }
