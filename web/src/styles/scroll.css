@@ -1,0 +1,289 @@
+/* Hallmark · theme: custom · idea: "a warning is a sheet of paper and the recorded wind decides how far it flies" · genre: editorial · shape: handscroll, one landscape unrolled sideways
+ * paper: undyed print paper · inks: Prussian blue, ochre, moss, vermilion for unwarned storms only · face: Alegreya · posture: woodblock print
+ * critique: no opening question, no stacked bands; wind is only ever seen through what it moves · v2.0.0 */
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+body {
+  margin: 0;
+  background: var(--ground);
+}
+:root {
+  --ground: #efe5cd;
+}
+.print {
+  background: var(--paper);
+  color: var(--key);
+  font-family: var(--font-family-body);
+  font-variant-numeric: lining-nums;
+}
+.print :is(.figure, .aloft, .tell, td, .stack-names *) {
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+.print :focus-visible {
+  outline: 2px solid var(--prussian);
+  outline-offset: 3px;
+}
+.print button,
+.print a,
+.port {
+  touch-action: manipulation;
+}
+.print button:active,
+.print a:active {
+  opacity: 0.75;
+}
+.print p {
+  text-wrap: pretty;
+}
+.print h1,
+.print h2,
+.print h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 9;
+  padding: 0.75rem 1rem;
+  background: var(--sheet);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* The scroll */
+.track {
+  position: relative;
+}
+.stage {
+  container-type: inline-size;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.roll {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: calc(100svh - 60px);
+  flex-direction: row;
+  width: max-content;
+  will-change: transform;
+}
+.scene {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 4rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: clamp(3.5rem, 12svh, 8rem) 4rem 16svh;
+  margin-inline-end: 6vw;
+}
+.scene:first-child {
+  padding-inline-start: max(4rem, env(safe-area-inset-left));
+}
+.opening {
+  width: 100cqi;
+  margin-inline-end: 18rem;
+}
+/* The notice the loose sheets fly out from behind */
+.opening .words {
+  width: 24rem;
+  padding: 1.5rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--key);
+  box-shadow:
+    inset 0 0 0 4px var(--sheet),
+    inset 0 0 0 5px var(--key);
+}
+.words {
+  width: 22rem;
+  flex: none;
+  gap: 1rem;
+}
+
+/* A title plate, as printed in the corner of a woodblock */
+.plate {
+  align-self: flex-start;
+  padding: 0.5rem 1rem 0.75rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--key);
+  box-shadow:
+    inset 0 0 0 3px var(--sheet),
+    inset 0 0 0 4px var(--key);
+  font-size: 1.75rem !important;
+  line-height: 1.12 !important;
+  font-weight: 600 !important;
+}
+.name {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem) !important;
+  line-height: 1.05 !important;
+  font-weight: 600 !important;
+}
+.say {
+  font-size: 1.25rem !important;
+  line-height: 1.42 !important;
+}
+.row-name {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+.tell {
+  min-height: 3rem;
+}
+.storm {
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--key);
+}
+.aloft {
+  font-size: 1.125rem !important;
+  line-height: 1.4 !important;
+  min-height: 3.25rem;
+}
+.tints {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.25rem;
+}
+.tint {
+  display: inline-block;
+  width: 1.25rem;
+  height: 0.75rem;
+  margin-inline-end: 0.625rem;
+  border: 1px solid var(--key);
+  transform: skewY(-6deg);
+}
+.t-short {
+  background: var(--sheet);
+}
+.t-close {
+  background: var(--ochre);
+}
+.t-reached {
+  background: var(--prussian);
+}
+.t-none {
+  background: var(--vermilion);
+}
+
+/* Boxes the landscape draws into */
+.wide {
+  height: 100%;
+  gap: 1rem;
+  flex: none;
+}
+.spot {
+  position: relative;
+}
+.with-side {
+  flex-direction: row;
+  gap: 2rem;
+}
+.rows {
+  width: clamp(26rem, calc(100cqi - 48.5rem), 54rem);
+  height: 100%;
+}
+.row-label {
+  position: absolute;
+  left: 0;
+  padding-top: 0.5rem;
+  pointer-events: none;
+}
+.scale {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.25rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.scale span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.scale span:first-child {
+  transform: none;
+}
+.side {
+  width: 11rem;
+  height: 100%;
+}
+.side-row {
+  flex: 1;
+  justify-content: flex-end;
+  padding-bottom: 1.5rem;
+}
+.figure {
+  font-size: 2.5rem !important;
+  line-height: 1 !important;
+  font-weight: 500 !important;
+}
+.stacks {
+  width: min(60rem, 58vw);
+  flex: 1;
+}
+.stack-names {
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stack-names > * {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding-inline: 0.25rem;
+}
+.groves {
+  flex-direction: row;
+  gap: 5rem;
+}
+.grove {
+  width: 76rem;
+  height: 100%;
+}
+.trees {
+  flex: 1;
+  min-height: 0;
+}
+.grove-words {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-bottom: 0.75rem;
+}
+.bare {
+  color: var(--vermilion);
+}
