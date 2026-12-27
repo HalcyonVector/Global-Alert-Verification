@@ -30,6 +30,7 @@ export function useSpot(paint: Painter) {
     spots.add(mine);
     window.dispatchEvent(new Event('measure'));
     return () => void spots.delete(mine);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- later paint functions reach the spot through spot.current
   }, []);
   return ref;
 }
